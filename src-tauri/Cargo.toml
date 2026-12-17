@@ -184,9 +184,12 @@ gtk-layer-shell = { version = "0.8", features = ["v0_6"] }
 # version against the release that introduced damage-based compositing.
 webkit2gtk-sys = "2.0"
 gtk = "0.18"
+# handy-giga: CPU only on Linux (no "vulkan"; amdgpu/TTM freeze on the target
+# machine). dynamic-backends stays so the bundle layout (/usr/lib/Handy) is
+# unchanged; on x86 it already implies GGML_CPU_ALL_VARIANTS=ON and
+# TRANSCRIBE_X86_CONSERVATIVE=ON in transcribe-cpp-sys/build.rs (portable).
 transcribe-cpp = { version = "0.6.0", default-features = false, features = [
   "dynamic-backends",
-  "vulkan",
 ] }
 
 # TEMPORARY: tao pinned past 0.35.3 for the Wayland client-side-decorations fix
@@ -208,6 +211,12 @@ transcribe-cpp = { version = "0.6.0", default-features = false, features = [
 [patch.crates-io]
 tao = { git = "https://github.com/cjpais/tao", rev = "c3bee28c1d446d95f08c95c3b6f8d4bde052b876" }
 tao-macros = { git = "https://github.com/cjpais/tao", rev = "c3bee28c1d446d95f08c95c3b6f8d4bde052b876" }
+# handy-giga: build against the local transcribe.cpp checkout (branch
+# ml2-streaming, GigaAM-Multilingual-v2 streaming). All three crates must be
+# patched together (transcribe-cpp pins transcribe-cpp-types = "=0.6.0").
+transcribe-cpp = { path = "/home/killerhis/Work/handy-giga-streaming/repos/transcribe.cpp/bindings/rust/transcribe-cpp" }
+transcribe-cpp-sys = { path = "/home/killerhis/Work/handy-giga-streaming/repos/transcribe.cpp" }
+transcribe-cpp-types = { path = "/home/killerhis/Work/handy-giga-streaming/repos/transcribe.cpp/bindings/rust/transcribe-cpp-types" }
 
 [dev-dependencies]
 tempfile = "3"
