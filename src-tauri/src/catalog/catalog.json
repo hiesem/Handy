@@ -2088,6 +2088,56 @@
       }
     },
     {
+      "id": "gigaam-multilingual-v2-e2e-rnnt-stream",
+      "name": "GigaAM Multilingual v2 E2E-RNN-T Streaming (local)",
+      "description": "Local build: GigaAM-Multilingual-v2 with live streaming (transcribe.cpp ml2-streaming). Not downloadable; the file must already be in the models folder.",
+      "repository": "hiesem/gigaam-multilingual-v2-e2e-rnnt-stream-gguf",
+      "revision": "0fcac63622d93328951bfb455e9db4ad754037a2",
+      "previousRevisions": [],
+      "license": "mit",
+      "family": "gigaam",
+      "parameters": "776M",
+      "languages": [
+        "ru",
+        "en",
+        "kk",
+        "ky",
+        "uz",
+        "be",
+        "fr",
+        "es",
+        "ba",
+        "ka",
+        "hy",
+        "ro",
+        "tk",
+        "az",
+        "tg",
+        "de",
+        "it",
+        "nl",
+        "pl",
+        "pt",
+        "tt"
+      ],
+      "capabilities": {"streaming": true, "translate": false, "languageDetection": false, "timestamps": true, "diarize": false},
+      "streaming": {"mode": null, "presets": []},
+      "translation": null,
+      "timestampGranularities": [
+        "token"
+      ],
+      "maxAudioSeconds": null,
+      "longFormStrategy": "chunked-unbounded",
+      "quant": "Q8_0",
+      "role": "asr",
+      "curated": false,
+      "minEngine": "0.6.0",
+      "files": {
+        "Q8_0": {"filename": "gigaam-multilingual-v2-e2e-rnnt-stream-Q8_0.gguf", "size": 827549088, "sha256": "40a579172c8588d485b517ddf799f7d31e8b8483c37290ffa3736cffc44b48a0"},
+        "Q4_K_M": {"filename": "gigaam-multilingual-v2-e2e-rnnt-stream-Q4_K_M.gguf", "size": 465102240, "sha256": "f9c0adbef48b0d822c00df5e5934072511996b75854318a789d106850bace4c2"}
+      }
+    },
+    {
       "id": "gigaam-v3-ctc",
       "name": "GigaAM v3 CTC",
       "description": "",
